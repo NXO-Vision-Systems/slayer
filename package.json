@@ -1,6 +1,7 @@
 {
     "name": "saas-slayer-opus-clone",
     "version": "1.0.0",
+    "license": "MIT",
     "description": "Turns long horizontal videos and streams into vertical 9:16 short clips",
     "main": "pipeline.js",
     "scripts": {

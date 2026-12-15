@@ -81,4 +81,4 @@ Other entry points:
 
 ## License
 
-Not chosen yet.
+MIT. See [LICENSE](LICENSE). Light-ASD and the fonts keep their own licenses.
