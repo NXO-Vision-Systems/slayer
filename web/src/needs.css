@@ -1,0 +1,28 @@
+/* The needs-your-call card (NeedsBar.tsx): floats on top of the chat like an iMessage notification,
+   frosted, with the clips under it when opened. */
+.chats-main--side { position: relative; }
+.needs { position: absolute; z-index: 4; top: 104px; left: var(--s-3); right: var(--s-3); border-radius: 18px;
+  background: color-mix(in srgb, var(--gray-800) 82%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.45); overflow: hidden; animation: needs-in .35s cubic-bezier(.22,1,.36,1); }
+@keyframes needs-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+.needs-bar { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 0; background: none; color: var(--text-strong); text-align: left; cursor: pointer; }
+.needs-icon { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 152, 0, .18); font-size: 15px; }
+.needs-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.needs-head b { font: 600 14px/19px var(--font-ui); color: var(--text-strong); }
+.needs-sub { font: 400 13px/17px var(--font-ui); color: var(--text-muted); }
+.needs-bar i { font-style: normal; font-size: 16px; color: var(--text-muted); }
+.needs-list { display: flex; flex-direction: column; gap: 8px; max-height: min(60vh, 520px); overflow: auto; padding: 0 10px 10px; scrollbar-width: thin; }
+.needs-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.05); }
+.needs-video { width: 64px; aspect-ratio: 9 / 16; border-radius: 10px; background: #000; object-fit: cover; }
+.needs-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.needs-text b { font: 600 14px/19px var(--font-ui); color: var(--text-strong); }
+.needs-text p { margin: 0; font: 400 13px/18px var(--font-ui); color: var(--gray-250); }
+.needs-go { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.needs-btn { height: 30px; padding: 0 14px; border-radius: 15px; border: 0; background: rgba(255,255,255,.1); color: var(--text-strong); font: 500 13px var(--font-ui); cursor: pointer; }
+.needs-btn:hover:not(:disabled) { background: rgba(255,255,255,.16); }
+.needs-btn:disabled { opacity: .45; cursor: default; }
+.needs-btn--post { background: var(--accent); color: #fff; }
+.needs-btn--post:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); }
+.needs-btn--trash { color: var(--red-400); }
+.needs .form-error { margin: 0 4px; }
+@media (prefers-reduced-motion: reduce) { .needs { animation: none; } }

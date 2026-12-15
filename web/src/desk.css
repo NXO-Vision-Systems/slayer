@@ -1,0 +1,114 @@
+/* Chats as desks (Chats.tsx + Desk.tsx), the Automation app's layout: the crew down the left, the
+   picked member's desk in the middle (what he's doing, live), and your chat with him on the right. */
+.chats--desks .chats-side { width: 300px; }
+.chats-badge { flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--blue-500, #2962ff); color: #fff; font: 600 12px/20px var(--font-ui); text-align: center; }
+
+.desk-col { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--divider); }
+.desk-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5) var(--s-3); }
+.desk-who { display: flex; align-items: center; gap: var(--s-3); min-width: 0; padding: 4px 10px 4px 4px; margin-left: -4px; border: 0; border-radius: 40px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.desk-who:hover { background: var(--hover); }
+.desk-who:hover .chats-bear img { animation: bear-hop .5s cubic-bezier(.3,0,.3,1); }
+.desk-who > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.desk-who b { font: 600 18px/24px var(--font-ui); color: var(--text-strong); }
+.desk-who b small { font-weight: 400; color: var(--text-muted); }
+.desk-who .t-caption { max-width: 520px; }
+.desk-now { flex: none; font: 500 13px var(--font-ui); color: var(--text-muted); }
+.desk-now[data-working] { color: #fff; }
+
+.desk-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--s-3); padding: 0 var(--s-5) var(--s-5); scrollbar-width: thin; scrollbar-color: var(--gray-800) transparent; }
+
+/* The big box */
+.desk-stage { position: relative; flex: none; height: min(58vh, 560px); display: grid; place-items: center; overflow: hidden; border-radius: 16px; background: #000; border: 1px solid var(--gray-800); }
+.desk-stage--off { background: var(--gray-900); align-content: center; gap: var(--s-3); }
+.desk-img, .desk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.desk-img--screen { object-position: top center; }
+.desk-tag { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,.66); backdrop-filter: blur(6px); font: 500 13px var(--font-ui); color: #fff; }
+.desk-tag > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-live { display: inline-flex; align-items: center; gap: 5px; font: 700 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #ff4d5a; }
+.desk-live i { width: 7px; height: 7px; border-radius: 50%; background: #ff4d5a; animation: desk-blink 1.2s ease-in-out infinite; }
+@keyframes desk-blink { 50% { opacity: .3; } }
+.desk-line { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 3px; border-radius: 0; }
+.desk-empty { max-width: 380px; display: flex; flex-direction: column; gap: 6px; padding: var(--s-5); text-align: center; font: 400 14px/20px var(--font-ui); color: var(--text-muted); }
+.desk-empty b { font: 600 16px var(--font-ui); color: var(--text-strong); }
+.desk-stage--off > .sx-btn { justify-self: center; }
+
+/* Tony's steps */
+.desk-strip { flex: none; display: flex; gap: var(--s-2); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.desk-step { flex: none; width: 120px; display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid var(--gray-800); border-radius: 12px; background: var(--gray-900); color: var(--text-muted); font: 400 12px/16px var(--font-ui); text-align: left; cursor: pointer; }
+.desk-step img { width: 100%; height: 72px; object-fit: contain; border-radius: 7px; background: #000; }
+.desk-step:hover { border-color: var(--gray-600, #555); color: var(--text); }
+.desk-step[aria-current] { border-color: #fff; color: #fff; }
+
+/* Ryan's title cards */
+.desk-card { width: 100%; height: 100%; display: grid; place-items: center; padding: var(--s-5); box-sizing: border-box; background: radial-gradient(ellipse at center, #2a2a2a, #0b0b0b); }
+.desk-card img { max-width: min(100%, 720px); max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 30px rgba(0,0,0,.6)); }
+.desk-card b { max-width: 640px; padding: 14px 20px; border-radius: 14px; background: #fff; color: #000; font: 700 26px/32px var(--font-ui); text-align: center; }
+.desk-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.desk-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--gray-900); border: 1px solid var(--gray-800); color: var(--text-muted); font: 400 14px/20px var(--font-ui); }
+.desk-list li small { font: 500 12px var(--font-ui); }
+.desk-list li[data-now] { color: #fff; border-color: var(--gray-700); }
+
+/* Mike: the clip beside his notes */
+.desk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: var(--s-3); align-items: start; }
+.desk-split .desk-stage { height: min(62vh, 620px); }
+.desk-notes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.desk-notes-title { font: 600 15px/21px var(--font-ui); color: var(--text-strong); }
+.desk-note { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--gray-900); border: 1px solid var(--gray-800); border-left: 3px solid var(--gray-600, #555); }
+.desk-note[data-verdict="approve"] { border-left-color: var(--up, #089981); }
+.desk-note[data-verdict="redo"] { border-left-color: #ff9800; }
+.desk-note[data-verdict="kill"] { border-left-color: var(--red-400); }
+.desk-note small { font: 600 12px var(--font-ui); color: var(--text-muted); }
+.desk-note p, .desk-verdict { margin: 0; font: 400 14px/20px var(--font-ui); color: var(--gray-150); }
+.desk-issue { font: 400 13px/18px var(--font-ui); color: var(--gray-250); }
+.desk-issue b { color: #fff; }
+
+/* Chris: scores */
+.desk-score { position: absolute; top: 8px; right: 8px; min-width: 34px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--up, #089981); color: #fff; font: 700 13px/26px var(--font-ui); text-align: center; font-feature-settings: "tnum"; }
+.desk-score[data-low] { background: var(--red-400); }
+.desk-score--big { top: 12px; right: 12px; height: 40px; min-width: 56px; border-radius: 20px; font-size: 20px; line-height: 40px; }
+.desk-batch { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s-3); }
+.desk-batch-item { display: flex; flex-direction: column; gap: 6px; font: 400 12px/16px var(--font-ui); color: var(--text-muted); }
+.desk-batch-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--gray-900); border: 1px solid var(--gray-800); }
+.desk-batch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.desk-batch-title { font: 500 13px/18px var(--font-ui); color: var(--text-strong); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.desk-batch-item[data-status="running"] .desk-batch-thumb { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.desk-batch-item[data-status="waiting"], .desk-batch-item[data-status="made_before"], .desk-batch-item[data-status="checked_before"] { opacity: .5; }
+.desk-batch-item[data-status="skipped"] .desk-batch-thumb img, .desk-batch-item[data-status="killed"] .desk-batch-thumb img { filter: grayscale(1) brightness(.6); }
+
+.desk-caption { display: flex; flex-direction: column; gap: 6px; font: 400 14px/20px var(--font-ui); color: var(--text-muted); }
+.desk-caption b { font: 600 15px/21px var(--font-ui); color: var(--text-strong); }
+
+/* Jay: what's next in line */
+.desk-stuck { flex: none; }
+.desk-next { display: flex; flex-direction: column; gap: 6px; }
+.desk-next-item { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 10px; background: var(--gray-900); border: 1px solid var(--gray-800); color: var(--gray-150); }
+.desk-next-item img { width: 32px; height: 56px; flex: none; object-fit: cover; border-radius: 5px; background: #000; }
+
+/* Your chat with him, the narrow column on the right */
+.chats-main--side { flex: none; width: 380px; }
+.chats-head--side { flex-direction: column; justify-content: center; padding: var(--s-3) var(--s-4) var(--s-2); border-bottom: 1px solid var(--divider); background: color-mix(in srgb, var(--panel) 85%, transparent); backdrop-filter: blur(18px); }
+.chats-head--side .chats-head-btn { gap: 4px; }
+.chats-head--side .chats-name { font-size: 13px; padding: 3px 10px; }
+.chats-head--side .chats-gear { top: var(--s-3); left: var(--s-3); }
+.chats-main--side .chats-thread { padding: var(--s-2) var(--s-4) var(--s-4); }
+.chats-main--side .chats-bubble { max-width: 85%; }
+
+@media (max-width: 1180px) {
+  .chats--desks .chats-side { width: 240px; }
+  .chats-main--side { width: 320px; }
+  .desk-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 1000px) {
+  /* Too narrow for three columns: the chat takes the desk's room */
+  .desk-col { display: none; }
+  .chats-main--side { flex: 1; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-live i { animation: none; } }
+
+/* Opened from a clip's "needs you": the boss's message, lit up */
+.chats-bubble[data-flash] { animation: msg-flash 4s ease-out; }
+@keyframes msg-flash { 0%, 60% { box-shadow: 0 0 0 3px #ff9800; } 100% { box-shadow: 0 0 0 3px transparent; } }
+
+/* What a member started from his chat, under his message (or why it couldn't start) */
+.chats-ran { align-self: flex-start; margin: 2px 0 6px 4px; padding: 3px 10px; border-radius: 10px; background: rgba(8, 153, 129, .14); color: #3fd0b0; font: 500 12px var(--font-ui); }
+.chats-ran[data-error] { background: rgba(242, 54, 69, .12); color: var(--red-400); }

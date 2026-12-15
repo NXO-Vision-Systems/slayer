@@ -1,0 +1,61 @@
+/* My clips: one card per source video, with a platform badge, opening to that video's clips. */
+.src-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-5); margin-top: var(--s-6); padding-bottom: var(--s-6); }
+
+.src-card { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3); text-align: left; color: inherit; font: inherit; cursor: pointer; transition: border-color .15s, transform .15s; }
+.src-card:hover { border-color: var(--gray-450); transform: translateY(-2px); }
+.src-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.src-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--tile); }
+.src-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A vertical clip frame standing in for a missing thumbnail: blurred fill behind, the frame itself centred. */
+.src-thumb--frame img:first-child { filter: blur(18px) brightness(.55); transform: scale(1.2); }
+.src-thumb--frame .src-thumb-fg { object-fit: contain; }
+
+.src-badge { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 36px; height: 26px; border-radius: 7px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.src-badge svg { width: 18px; height: 18px; }
+.src-badge--youtube { background: #ff0000; }
+.src-badge--youtube svg { width: 22px; height: 22px; }
+.src-badge--twitch { background: #9146ff; }
+.src-badge--kick { background: #53fc18; color: #000; }
+.src-badge--kick svg { width: 16px; height: 16px; }
+.src-badge--upload, .src-badge--web { background: var(--gray-750); }
+
+.src-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.src-title { font: 600 15px/20px var(--font-ui); color: var(--text-strong); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.src-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-soft); }
+.src-best { color: var(--up-text); font-weight: 600; }
+.src-best[data-weak] { color: var(--red-400, #f7525f); }
+
+.src-back { margin-top: var(--s-5); padding: 0; }
+.src-head { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-5); align-items: center; margin: var(--s-4) 0 var(--s-6); }
+.src-head-text { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.src-head-title { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.src-link { color: var(--link); text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .src-head { grid-template-columns: 1fr; }
+}
+
+/* Under a stream's title: the streamer's photo, then their name */
+.src-streamer { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 14px var(--font-ui); color: var(--text); }
+.src-streamer img, .src-streamer-blank { width: 22px; height: 22px; flex: none; border-radius: 50%; object-fit: cover; background: var(--gray-800); }
+.src-streamer-blank { display: grid; place-items: center; font: 700 11px var(--font-ui); text-transform: uppercase; color: var(--text-soft); }
+.src-streamer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* "Fix it anyway" next to Download on a clip that's stuck on you (Clips.tsx ClipCard) */
+.clip-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; z-index: 1; }
+.clip-actions .clip-dl { margin-top: 0; }
+.clip-fix { border: 0; cursor: pointer; }
+.clip-fix:disabled { opacity: .6; cursor: default; }
+.clip-boss { color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 👍/👎 on a clip card (Clips.tsx): what teaches the scout and the boss your taste */
+.clip-rate { display: inline-flex; gap: 4px; }
+.clip-rate button { width: 34px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--gray-750); border-radius: 8px; background: transparent; font-size: 15px; line-height: 1; cursor: pointer; filter: grayscale(1); opacity: .6; transition: opacity .15s, filter .15s, background .15s; }
+.clip-rate button:hover { opacity: 1; filter: none; }
+.clip-rate button[aria-pressed="true"] { opacity: 1; filter: none; background: var(--gray-800); border-color: var(--gray-550); }
+
+/* "Boss: needs you ›" on a clip card: opens his message about it */
+.clip-ask { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px; }
+.clip-ask:hover .status-pill { filter: brightness(1.25); }

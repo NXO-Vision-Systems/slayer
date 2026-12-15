@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Slayer</string>
+    <key>CFBundleDisplayName</key>
+    <string>Slayer</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.slayer.app</string>
+    <key>CFBundleExecutable</key>
+    <string>Slayer</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.video</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSHumanReadableCopyright</key>
+    <string>Paste a link. Get viral clips.</string>
+    <!-- Read by Slayer.swift. build.sh fills in the project folder. -->
+    <key>SlayerProjectDir</key>
+    <string>__PROJECT_DIR__</string>
+    <key>SlayerPort</key>
+    <integer>3000</integer>
+</dict>
+</plist>

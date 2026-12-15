@@ -1,0 +1,15 @@
+/* TikTok posting (Posting.tsx): Jay's sign-in, pace and line. Rows borrow ai.css. */
+.ai-group-head--plain { grid-template-columns: minmax(0, 1fr) auto; }
+
+.post-stuck { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 152, 0, .5); background: rgba(255, 152, 0, .08); font: 400 14px/20px var(--font-ui); color: var(--gray-150); }
+.post-stuck b { font: 600 15px var(--font-ui); color: #fff; }
+.post-stuck .ai-signin-go { margin-top: 6px; }
+
+.post-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--gray-800); }
+.post-row:last-child { border-bottom: 0; }
+.post-thumb { width: 44px; height: 78px; object-fit: cover; border-radius: 6px; background: var(--gray-800); }
+.post-caption { all: unset; box-sizing: border-box; width: 100%; padding: 6px 8px; margin-left: -8px; border-radius: 6px; font: 400 14px/20px var(--font-ui); color: var(--gray-150); white-space: pre-wrap; word-break: break-word; resize: none; }
+textarea.post-caption { cursor: text; }
+textarea.post-caption:hover { background: rgba(255,255,255,.04); }
+textarea.post-caption:focus { background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px var(--blue-500); }
+.post-caption--static { padding: 0; margin: 0; }

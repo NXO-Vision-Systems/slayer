@@ -1,0 +1,8 @@
+# Python 3.11 packages used by the reframe/ and nxo_clip/ scripts
+numpy
+opencv-python
+pillow
+scipy
+scenedetect
+python_speech_features
+torch

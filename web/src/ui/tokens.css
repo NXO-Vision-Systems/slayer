@@ -1,0 +1,101 @@
+/* Trug design tokens. Measured from tradingview.com (dark), see docs/tradingview-recipe.md. */
+@import "@fontsource-variable/urbanist/wght.css";
+
+:root {
+  color-scheme: dark;
+
+  /* Fonts. Headline = Urbanist at 790, matched to Euclid Circular Semibold stroke for stroke. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif;
+  --font-display: "Urbanist Variable", var(--font-ui);
+  --display-weight: 790;
+  --display-tracking: 0.019em;
+
+  /* Cold gray ramp */
+  --gray-50: #f9f9f9;
+  --gray-100: #f2f2f2;
+  --gray-150: #ebebeb;
+  --gray-200: #dbdbdb;
+  --gray-250: #c9c9c9;
+  --gray-300: #b8b8b8;
+  --gray-350: #a8a8a8;
+  --gray-400: #9c9c9c;
+  --gray-450: #8c8c8c;
+  --gray-500: #808080;
+  --gray-550: #707070;
+  --gray-600: #636363;
+  --gray-650: #575757;
+  --gray-700: #4a4a4a;
+  --gray-750: #3d3d3d;
+  --gray-800: #2e2e2e;
+  --gray-850: #1f1f1f;
+  --gray-900: #0f0f0f;
+  --gray-950: #000;
+
+  --blue-300: #5b9cf6;
+  --blue-500: #2962ff;
+  --blue-600: #1e53e5;
+  --blue-800: #143eb2;
+  --green-300: #42bda8;
+  --green-400: #22ab94;
+  --green-500: #089981;
+  --red-400: #f7525f;
+  --red-500: #f23645;
+  --orange-500: #ff9800;
+
+  /* Roles */
+  --bg: #000;               /* marketing / open pages */
+  --gutter: var(--gray-800); /* seams between app panels */
+  --panel: var(--gray-900);  /* every app panel */
+  --tile: var(--gray-850);   /* filled tiles */
+  --field: var(--gray-800);  /* search, chips */
+  --field-strong: var(--gray-750); /* symbol search pill */
+  --text: var(--gray-200);
+  --text-strong: #fff;
+  --text-muted: var(--gray-450);
+  --text-soft: var(--gray-400);
+  --border: var(--gray-700);  /* card outline */
+  --divider: var(--gray-800); /* row separators */
+  --hover: rgba(255, 255, 255, 0.06);
+  --link: var(--blue-300);
+  --accent: var(--blue-500);
+  --up: var(--green-500);
+  --up-text: var(--green-400);
+  --down: var(--red-500);
+  --brand-gradient: linear-gradient(90deg, #2962ff 30%, #d500f9);
+
+  /* Spacing steps */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-14: 56px;
+  --s-16: 64px;
+
+  /* Radii */
+  --r-chip: 6px;
+  --r-callout: 8px;
+  --r-card: 16px;
+  --r-pill: 999px;
+
+  /* App chrome */
+  --seam: 4px;
+  --topbar-h: 38px;
+  --toolbar-w: 52px;
+  --sidebar-w: 346px;
+  --header-h: 64px;
+  --gutter-x: 40px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px var(--font-ui);
+  font-feature-settings: "lnum", "tnum";
+  -webkit-font-smoothing: antialiased;
+}

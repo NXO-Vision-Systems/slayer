@@ -1,0 +1,33 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Dependencies and builds
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite-temp/
+__pycache__/
+*.pyc
+
+# Work files and media
+tmp/
+reports/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+
+# Third-party model code and weights (see README)
+vendor_lightasd/
+*.pth
+*.pt
+*.onnx
+
+# OS / editor
+.DS_Store
+.claude/
+.vscode/

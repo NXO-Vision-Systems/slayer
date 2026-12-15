@@ -1,0 +1,23 @@
+{
+    "name": "saas-slayer-opus-clone",
+    "version": "1.0.0",
+    "description": "Turns long horizontal videos and streams into vertical 9:16 short clips",
+    "main": "pipeline.js",
+    "scripts": {
+        "telegram": "node bot_telegram.js",
+        "pipeline": "node pipeline.js",
+        "web": "node server.js",
+        "start": "node bot_telegram.js"
+    },
+    "dependencies": {
+        "discord.js": "^14.14.1",
+        "dotenv": "^17.3.1",
+        "express": "^4.18.2",
+        "openai": "^4.104.0",
+        "playwright-core": "^1.56.1",
+        "zod": "^3.23.8"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
