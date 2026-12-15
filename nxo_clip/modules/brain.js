@@ -1,7 +1,7 @@
 /**
  * THE BRAIN — the one place every AI check goes through (chats, viral check, smart extend, editor
  * cut, boss check, sound tags, title, related streamers): Gemini 4 Hydrogen through the Antigravity
- * CLI (agy), signed in with the creator's own paid Google account. No API key.
+ * CLI (agy), signed in with the Google account of whoever runs Slayer. No API key.
  *
  * Each job: the clip or sound is written to a temp folder agy reads (it gets real video with sound),
  * the prompt asks for JSON in the shape of the caller's zod schema, the answer is checked with that

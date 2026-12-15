@@ -22,6 +22,8 @@ It finds the moments worth clipping, keeps the person who is talking in frame, a
 - An AI brain: the Antigravity CLI (`agy`) at `~/.local/bin/agy`, or set `SLAYER_AGY` in `.env`
 - A speech-to-text key (AssemblyAI or Deepgram) in `.env`
 
+Slayer runs only on your own logins and keys: the `agy` sign-in on your computer and the keys in your own `.env`. The repo holds no accounts or keys.
+
 Tested on an M1 Pro Mac. Linux should work; Windows is untested.
 
 ## Install
